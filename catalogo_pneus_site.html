@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tchê Pneus | Catálogo XBRI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #d50000;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .filtro {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        select {
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+        }
+        .pneu {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .pneu img {
+            width: 100px;
+            border-radius: 8px;
+        }
+        .info {
+            flex: 1;
+            margin-left: 20px;
+        }
+        .info h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+        .info p {
+            margin: 3px 0;
+            color: #ccc;
+        }
+        .preco {
+            color: #ff4b4b;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .botoes {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .detalhes {
+            background: #444;
+            color: #fff;
+        }
+        .comprar {
+            background: #28a745;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>Tchê Pneus | Catálogo XBRI</header>
+
+    <div class="container">
+        <div class="filtro">
+            <label for="aro">Filtrar por aro:</label>
+            <select id="aro" onchange="filtrarAro()">
+                <option value="todos">Todos</option>
+                <option value="22.5">Aro 22,5</option>
+            </select>
+        </div>
+
+        <div id="lista-pneus"></div>
+    </div>
+
+    <script>
+        const pneus = [
+            {foto: 'https://cdn.shopify.com/s/files/1/0684/4727/9753/files/pneu_xbri.png', modelo: '275/80R22,5 18 LONAS 149/146M', nome: 'ECOWAY B1 (LISO)', preco: 1850, aro: '22.5'},
+            {foto: 'https://cdn.shopify.com/s/files/1/0684/4727/9753/files/pneu_xbri.png', modelo: '275/80R22,5 18 LONAS 149/146L', nome: 'ROBUSTO B4 (BORRACHUDO)', preco: 2290, aro: '22.5'},
+            {foto: 'https://cdn.shopify.com/s/files/1/0684/4727/9753/files/pneu_xbri.png', modelo: '295/80R22,5 18 LONAS 152/149M', nome: 'ECOWAY F1', preco: 2100, aro: '22.5'},
+            {foto: 'https://cdn.shopify.com/s/files/1/0684/4727/9753/files/pneu_xbri.png', modelo: '295/80R22,5 18 LONAS 152/149K', nome: 'ROBUSTO B5', preco: 1979, aro: '22.5'},
+            {foto: 'https://cdn.shopify.com/s/files/1/0684/4727/9753/files/pneu_xbri.png', modelo: '275/80R22,5 18 LONAS 149/146M', nome: 'FLEETMAX', preco: 1829, aro: '22.5'},
+            {foto: 'https://cdn.shopify.com/s/files/1/0684/4727/9753/files/pneu_xbri.png', modelo: '295/80R22,5 18 LONAS 152/149M', nome: 'LONGWAY', preco: 2189, aro: '22.5'},
+            {foto: 'https://cdn.shopify.com/s/files/1/0684/4727/9753/files/pneu_xbri.png', modelo: '275/80R22,5 18 LONAS 149/146M', nome: 'URBANPRO', preco: 1899, aro: '22.5'},
+            {foto: 'https://cdn.shopify.com/s/files/1/0684/4727/9753/files/pneu_xbri.png', modelo: '295/80R22,5 18 LONAS 152/149K', nome: 'SUPERTRUCK', preco: 2220, aro: '22.5'}
+        ];
+
+        const lista = document.getElementById('lista-pneus');
+
+        function exibirPneus(filtro = 'todos') {
+            lista.innerHTML = '';
+            pneus.filter(p => filtro === 'todos' || p.aro === filtro).forEach(p => {
+                const item = document.createElement('div');
+                item.classList.add('pneu');
+                item.innerHTML = `
+                    <img src="${p.foto}" alt="${p.nome}">
+                    <div class="info">
+                        <h3>${p.modelo}</h3>
+                        <p>${p.nome}</p>
+                        <p class="preco">R$ ${p.preco.toFixed(2).replace('.', ',')}</p>
+                        <p style="font-size:12px;color:#aaa;">Promoção válida somente para pagamentos à vista</p>
+                    </div>
+                    <div class="botoes">
+                        <button class="detalhes" onclick="verDetalhes('${p.nome}')">+ Detalhes</button>
+                        <button class="comprar" onclick="adicionarCarrinho('${p.modelo}', ${p.preco})">Comprar</button>
+                    </div>
+                `;
+                lista.appendChild(item);
+            });
+        }
+
+        function filtrarAro() {
+            const valor = document.getElementById('aro').value;
+            exibirPneus(valor);
+        }
+
+        function verDetalhes(nome) {
+            alert(`Página de detalhes para o pneu ${nome} em breve.`);
+        }
+
+        function adicionarCarrinho(modelo, preco) {
+            const pedido = `Olá! Quero confirmar o pedido do pneu ${modelo} - R$ ${preco.toFixed(2).replace('.', ',')}`;
+            const numero = '55XXXXXXXXXXX'; // coloque seu número aqui
+            const url = `https://wa.me/${numero}?text=${encodeURIComponent(pedido)}`;
+            window.open(url, '_blank');
+        }
+
+        exibirPneus();
+    </script>
+</body>
+</html>
